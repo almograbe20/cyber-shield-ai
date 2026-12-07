@@ -9,3 +9,6 @@ backend/dataset.jsonl
 
 # أسرار البيئة
 .env
+
+# docs build deps
+docs/node_modules/

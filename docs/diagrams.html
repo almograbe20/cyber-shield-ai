@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><style>
+  body{margin:0;font-family:'Segoe UI',Arial,sans-serif;background:#fff;color:#1a2238;}
+  .page{width:1000px;min-height:620px;padding:30px 40px;box-sizing:border-box;page-break-after:always;}
+  h2{font-size:24px;color:#0b1e3a;border-bottom:3px solid #38a2ff;padding-bottom:8px;margin:0 0 22px;}
+  svg{display:block;margin:0 auto;}
+  .cap{text-align:center;color:#55607a;font-size:13px;margin-top:10px;}
+  text{font-family:'Segoe UI',Arial,sans-serif;}
+</style></head><body>
+
+<!-- ============ 1. SYSTEM ARCHITECTURE ============ -->
+<div class="page" id="arch">
+  <h2>System Architecture — Layered Design</h2>
+  <svg width="920" height="560" viewBox="0 0 920 560">
+    <!-- client layer -->
+    <rect x="60" y="20" width="800" height="90" rx="12" fill="#eaf4ff" stroke="#38a2ff" stroke-width="2"/>
+    <text x="75" y="45" font-size="14" font-weight="700" fill="#0b61c2">PRESENTATION LAYER — Browser (HTML / CSS / JavaScript)</text>
+    <rect x="90" y="58" width="200" height="38" rx="8" fill="#fff" stroke="#9cc6ff"/><text x="190" y="82" font-size="13" text-anchor="middle">Code Scan UI</text>
+    <rect x="310" y="58" width="200" height="38" rx="8" fill="#fff" stroke="#9cc6ff"/><text x="410" y="82" font-size="13" text-anchor="middle">Website Scan UI</text>
+    <rect x="530" y="58" width="150" height="38" rx="8" fill="#fff" stroke="#9cc6ff"/><text x="605" y="82" font-size="13" text-anchor="middle">Auth / Settings</text>
+    <rect x="700" y="58" width="140" height="38" rx="8" fill="#fff" stroke="#9cc6ff"/><text x="770" y="82" font-size="13" text-anchor="middle">Admin Panel</text>
+
+    <line x1="460" y1="110" x2="460" y2="140" stroke="#888" stroke-width="2" marker-end="url(#arrow)"/>
+    <text x="470" y="130" font-size="12" fill="#55607a">HTTPS / JSON (REST API)</text>
+
+    <!-- application layer -->
+    <rect x="60" y="145" width="800" height="110" rx="12" fill="#eef7f0" stroke="#2fa968" stroke-width="2"/>
+    <text x="75" y="170" font-size="14" font-weight="700" fill="#1f7d49">APPLICATION LAYER — FastAPI Server (Python)</text>
+    <rect x="90" y="185" width="150" height="55" rx="8" fill="#fff" stroke="#9adbb6"/><text x="165" y="208" font-size="12.5" text-anchor="middle">Auth &amp; Sessions</text><text x="165" y="226" font-size="11" text-anchor="middle" fill="#55607a">PBKDF2 + token</text>
+    <rect x="258" y="185" width="150" height="55" rx="8" fill="#fff" stroke="#9adbb6"/><text x="333" y="208" font-size="12.5" text-anchor="middle">Scan Endpoints</text><text x="333" y="226" font-size="11" text-anchor="middle" fill="#55607a">/scan /web-scan</text>
+    <rect x="426" y="185" width="150" height="55" rx="8" fill="#fff" stroke="#9adbb6"/><text x="501" y="208" font-size="12.5" text-anchor="middle">Rate Limiting</text><text x="501" y="226" font-size="11" text-anchor="middle" fill="#55607a">20 / 60s</text>
+    <rect x="594" y="185" width="150" height="55" rx="8" fill="#fff" stroke="#9adbb6"/><text x="669" y="208" font-size="12.5" text-anchor="middle">Admin API</text><text x="669" y="226" font-size="11" text-anchor="middle" fill="#55607a">users / block</text>
+    <rect x="762" y="185" width="80" height="55" rx="8" fill="#fff" stroke="#9adbb6"/><text x="802" y="216" font-size="12" text-anchor="middle">SSRF Guard</text>
+
+    <line x1="300" y1="255" x2="300" y2="290" stroke="#888" stroke-width="2" marker-end="url(#arrow)"/>
+    <line x1="620" y1="255" x2="620" y2="290" stroke="#888" stroke-width="2" marker-end="url(#arrow)"/>
+
+    <!-- engine layer -->
+    <rect x="60" y="295" width="520" height="110" rx="12" fill="#fdf1e7" stroke="#e08a3c" stroke-width="2"/>
+    <text x="75" y="320" font-size="14" font-weight="700" fill="#b4610f">ANALYSIS ENGINES</text>
+    <rect x="90" y="335" width="150" height="55" rx="8" fill="#fff" stroke="#f0c69a"/><text x="165" y="358" font-size="12.5" text-anchor="middle">Static Scanner</text><text x="165" y="376" font-size="11" text-anchor="middle" fill="#55607a">11 CWE rules</text>
+    <rect x="258" y="335" width="150" height="55" rx="8" fill="#fff" stroke="#f0c69a"/><text x="333" y="358" font-size="12.5" text-anchor="middle">Website Scanner</text><text x="333" y="376" font-size="11" text-anchor="middle" fill="#55607a">headers/TLS/cookies</text>
+    <rect x="426" y="335" width="140" height="55" rx="8" fill="#fff" stroke="#f0c69a"/><text x="496" y="358" font-size="12.5" text-anchor="middle">AI Layer</text><text x="496" y="376" font-size="11" text-anchor="middle" fill="#55607a">hybrid (local/Claude)</text>
+
+    <rect x="620" y="295" width="240" height="110" rx="12" fill="#f3eefb" stroke="#8b5cf6" stroke-width="2"/>
+    <text x="635" y="320" font-size="14" font-weight="700" fill="#6d28d9">EXTERNAL</text>
+    <rect x="650" y="335" width="180" height="24" rx="6" fill="#fff" stroke="#c9b6f5"/><text x="740" y="352" font-size="12" text-anchor="middle">Claude API (optional)</text>
+    <rect x="650" y="365" width="180" height="24" rx="6" fill="#fff" stroke="#c9b6f5"/><text x="740" y="382" font-size="12" text-anchor="middle">Target websites (HTTP)</text>
+
+    <line x1="300" y1="405" x2="300" y2="440" stroke="#888" stroke-width="2" marker-end="url(#arrow)"/>
+    <!-- data layer -->
+    <rect x="60" y="445" width="520" height="90" rx="12" fill="#eef1f6" stroke="#5b6b8c" stroke-width="2"/>
+    <text x="75" y="470" font-size="14" font-weight="700" fill="#38445e">DATA LAYER</text>
+    <rect x="90" y="483" width="200" height="40" rx="8" fill="#fff" stroke="#b7c0d4"/><text x="190" y="508" font-size="12.5" text-anchor="middle">SQLite / SQLAlchemy ORM</text>
+    <rect x="310" y="483" width="130" height="40" rx="8" fill="#fff" stroke="#b7c0d4"/><text x="375" y="508" font-size="12.5" text-anchor="middle">users table</text>
+    <rect x="455" y="483" width="110" height="40" rx="8" fill="#fff" stroke="#b7c0d4"/><text x="510" y="508" font-size="12.5" text-anchor="middle">scans table</text>
+    <rect x="620" y="445" width="240" height="90" rx="12" fill="#eef1f6" stroke="#5b6b8c" stroke-width="2"/>
+    <text x="635" y="470" font-size="14" font-weight="700" fill="#38445e">TRAINING DATA</text>
+    <rect x="650" y="483" width="180" height="40" rx="8" fill="#fff" stroke="#b7c0d4"/><text x="740" y="508" font-size="12.5" text-anchor="middle">dataset.jsonl</text>
+
+    <defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L0,6 L9,3 z" fill="#888"/></marker></defs>
+  </svg>
+  <div class="cap">Figure: Four-layer architecture — presentation, application, analysis engines, and data.</div>
+</div>
+
+<!-- ============ 2. ERD ============ -->
+<div class="page" id="erd">
+  <h2>Entity–Relationship Diagram (Database)</h2>
+  <svg width="820" height="470" viewBox="0 0 820 470">
+    <!-- users -->
+    <rect x="60" y="40" width="300" height="300" rx="10" fill="#eaf4ff" stroke="#0b61c2" stroke-width="2"/>
+    <rect x="60" y="40" width="300" height="38" rx="10" fill="#0b61c2"/>
+    <text x="210" y="65" font-size="16" font-weight="700" fill="#fff" text-anchor="middle">USERS</text>
+    <text x="80" y="104" font-size="13" font-weight="700">🔑 id</text><text x="200" y="104" font-size="12.5" fill="#55607a">INTEGER PK</text>
+    <text x="80" y="134" font-size="13">username</text><text x="200" y="134" font-size="12.5" fill="#55607a">VARCHAR UNIQUE</text>
+    <text x="80" y="164" font-size="13">password_hash</text><text x="200" y="164" font-size="12.5" fill="#55607a">VARCHAR (PBKDF2)</text>
+    <text x="80" y="194" font-size="13">token</text><text x="200" y="194" font-size="12.5" fill="#55607a">VARCHAR</text>
+    <text x="80" y="224" font-size="13">is_admin</text><text x="200" y="224" font-size="12.5" fill="#55607a">BOOLEAN</text>
+    <text x="80" y="254" font-size="13">is_blocked</text><text x="200" y="254" font-size="12.5" fill="#55607a">BOOLEAN</text>
+    <text x="80" y="284" font-size="13">created_at</text><text x="200" y="284" font-size="12.5" fill="#55607a">DATETIME</text>
+
+    <!-- scans -->
+    <rect x="470" y="40" width="300" height="360" rx="10" fill="#eef7f0" stroke="#1f7d49" stroke-width="2"/>
+    <rect x="470" y="40" width="300" height="38" rx="10" fill="#1f7d49"/>
+    <text x="620" y="65" font-size="16" font-weight="700" fill="#fff" text-anchor="middle">SCANS</text>
+    <text x="490" y="104" font-size="13" font-weight="700">🔑 id</text><text x="610" y="104" font-size="12.5" fill="#55607a">INTEGER PK</text>
+    <text x="490" y="134" font-size="13" font-weight="700">🔗 user_id</text><text x="610" y="134" font-size="12.5" fill="#55607a">INTEGER FK</text>
+    <text x="490" y="164" font-size="13">filename / target</text><text x="610" y="164" font-size="12.5" fill="#55607a">VARCHAR</text>
+    <text x="490" y="194" font-size="13">language</text><text x="610" y="194" font-size="12.5" fill="#55607a">VARCHAR</text>
+    <text x="490" y="224" font-size="13">security_score</text><text x="610" y="224" font-size="12.5" fill="#55607a">INTEGER</text>
+    <text x="490" y="254" font-size="13">total_findings</text><text x="610" y="254" font-size="12.5" fill="#55607a">INTEGER</text>
+    <text x="490" y="284" font-size="13">critical/high/...</text><text x="610" y="284" font-size="12.5" fill="#55607a">INTEGER</text>
+    <text x="490" y="314" font-size="13">result_json</text><text x="610" y="314" font-size="12.5" fill="#55607a">JSON</text>
+    <text x="490" y="344" font-size="13">created_at</text><text x="610" y="344" font-size="12.5" fill="#55607a">DATETIME</text>
+
+    <!-- relationship -->
+    <line x1="360" y1="150" x2="470" y2="150" stroke="#38445e" stroke-width="2"/>
+    <text x="378" y="142" font-size="15" font-weight="700" fill="#38445e">1</text>
+    <text x="448" y="142" font-size="15" font-weight="700" fill="#38445e">∞</text>
+    <text x="415" y="170" font-size="12" fill="#55607a" text-anchor="middle">owns</text>
+  </svg>
+  <div class="cap">Figure: One user owns many scans (1-to-many). Scan results are stored fully as JSON for later review and model training.</div>
+</div>
+
+<!-- ============ 3. DATA FLOW ============ -->
+<div class="page" id="flow">
+  <h2>Scan Process — Data Flow</h2>
+  <svg width="900" height="520" viewBox="0 0 900 520">
+    <defs><marker id="a2" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#38a2ff"/></marker></defs>
+    <g font-size="13">
+      <rect x="330" y="20" width="240" height="46" rx="10" fill="#eaf4ff" stroke="#0b61c2" stroke-width="2"/><text x="450" y="48" text-anchor="middle" font-weight="700">1. User submits code / URL</text>
+      <line x1="450" y1="66" x2="450" y2="96" stroke="#38a2ff" stroke-width="2" marker-end="url(#a2)"/>
+      <rect x="330" y="98" width="240" height="46" rx="10" fill="#eef7f0" stroke="#1f7d49" stroke-width="2"/><text x="450" y="120" text-anchor="middle" font-weight="700">2. Auth + rate-limit check</text><text x="450" y="137" text-anchor="middle" font-size="11" fill="#55607a">(login required · SSRF guard for URLs)</text>
+      <line x1="450" y1="144" x2="450" y2="174" stroke="#38a2ff" stroke-width="2" marker-end="url(#a2)"/>
+      <rect x="330" y="176" width="240" height="46" rx="10" fill="#fdf1e7" stroke="#e08a3c" stroke-width="2"/><text x="450" y="198" text-anchor="middle" font-weight="700">3. Engine scans</text><text x="450" y="215" text-anchor="middle" font-size="11" fill="#55607a">(rules / headers / TLS → raw findings)</text>
+      <line x1="450" y1="222" x2="450" y2="252" stroke="#38a2ff" stroke-width="2" marker-end="url(#a2)"/>
+      <rect x="330" y="254" width="240" height="46" rx="10" fill="#f3eefb" stroke="#8b5cf6" stroke-width="2"/><text x="450" y="276" text-anchor="middle" font-weight="700">4. AI layer explains + ranks</text><text x="450" y="293" text-anchor="middle" font-size="11" fill="#55607a">(severity, remediation, confidence)</text>
+      <line x1="450" y1="300" x2="450" y2="330" stroke="#38a2ff" stroke-width="2" marker-end="url(#a2)"/>
+      <rect x="330" y="332" width="240" height="46" rx="10" fill="#eef1f6" stroke="#5b6b8c" stroke-width="2"/><text x="450" y="354" text-anchor="middle" font-weight="700">5. Persist to database</text><text x="450" y="371" text-anchor="middle" font-size="11" fill="#55607a">(scans table + dataset.jsonl)</text>
+      <line x1="450" y1="378" x2="450" y2="408" stroke="#38a2ff" stroke-width="2" marker-end="url(#a2)"/>
+      <rect x="330" y="410" width="240" height="46" rx="10" fill="#eaf4ff" stroke="#0b61c2" stroke-width="2"/><text x="450" y="432" text-anchor="middle" font-weight="700">6. Report shown to user</text><text x="450" y="449" text-anchor="middle" font-size="11" fill="#55607a">(score, findings, PDF export, history)</text>
+
+      <!-- side note -->
+      <rect x="610" y="254" width="260" height="46" rx="10" fill="#fff" stroke="#c9b6f5" stroke-dasharray="4"/><text x="740" y="274" text-anchor="middle" font-size="11.5">Claude API when key is set,</text><text x="740" y="290" text-anchor="middle" font-size="11.5">otherwise built-in analysis</text>
+      <line x1="610" y1="277" x2="572" y2="277" stroke="#8b5cf6" stroke-width="1.5" stroke-dasharray="4"/>
+    </g>
+  </svg>
+  <div class="cap">Figure: The six-stage pipeline every scan follows, from submission to report.</div>
+</div>
+
+<!-- ============ 4. USE CASE ============ -->
+<div class="page" id="usecase">
+  <h2>Use-Case Diagram</h2>
+  <svg width="900" height="540" viewBox="0 0 900 540">
+    <!-- actors -->
+    <g text-anchor="middle" font-size="13" font-weight="700">
+      <circle cx="80" cy="120" r="16" fill="none" stroke="#333" stroke-width="2"/><line x1="80" y1="136" x2="80" y2="175" stroke="#333" stroke-width="2"/><line x1="55" y1="150" x2="105" y2="150" stroke="#333" stroke-width="2"/><line x1="80" y1="175" x2="60" y2="205" stroke="#333" stroke-width="2"/><line x1="80" y1="175" x2="100" y2="205" stroke="#333" stroke-width="2"/><text x="80" y="225">Guest</text>
+      <circle cx="80" cy="300" r="16" fill="none" stroke="#333" stroke-width="2"/><line x1="80" y1="316" x2="80" y2="355" stroke="#333" stroke-width="2"/><line x1="55" y1="330" x2="105" y2="330" stroke="#333" stroke-width="2"/><line x1="80" y1="355" x2="60" y2="385" stroke="#333" stroke-width="2"/><line x1="80" y1="355" x2="100" y2="385" stroke="#333" stroke-width="2"/><text x="80" y="405">User</text>
+      <circle cx="820" cy="300" r="16" fill="none" stroke="#333" stroke-width="2"/><line x1="820" y1="316" x2="820" y2="355" stroke="#333" stroke-width="2"/><line x1="795" y1="330" x2="845" y2="330" stroke="#333" stroke-width="2"/><line x1="820" y1="355" x2="800" y2="385" stroke="#333" stroke-width="2"/><line x1="820" y1="355" x2="840" y2="385" stroke="#333" stroke-width="2"/><text x="820" y="405">Admin</text>
+    </g>
+    <!-- system boundary -->
+    <rect x="250" y="40" width="400" height="470" rx="14" fill="#fafcff" stroke="#9cc6ff" stroke-width="2"/>
+    <text x="450" y="65" text-anchor="middle" font-size="14" font-weight="700" fill="#0b61c2">Cyber Shield AI</text>
+    <g text-anchor="middle" font-size="12.5">
+      <ellipse cx="450" cy="105" rx="120" ry="24" fill="#eaf4ff" stroke="#0b61c2"/><text x="450" y="110">Register / Login</text>
+      <ellipse cx="450" cy="165" rx="120" ry="24" fill="#eef7f0" stroke="#1f7d49"/><text x="450" y="170">Scan source code</text>
+      <ellipse cx="450" cy="225" rx="120" ry="24" fill="#eef7f0" stroke="#1f7d49"/><text x="450" y="230">Scan a website</text>
+      <ellipse cx="450" cy="285" rx="120" ry="24" fill="#fdf1e7" stroke="#e08a3c"/><text x="450" y="290">View scan history</text>
+      <ellipse cx="450" cy="345" rx="120" ry="24" fill="#fdf1e7" stroke="#e08a3c"/><text x="450" y="350">Export PDF report</text>
+      <ellipse cx="450" cy="405" rx="120" ry="24" fill="#f3eefb" stroke="#8b5cf6"/><text x="450" y="410">View all users &amp; scans</text>
+      <ellipse cx="450" cy="465" rx="120" ry="24" fill="#f3eefb" stroke="#8b5cf6"/><text x="450" y="470">Block / unblock users</text>
+    </g>
+    <!-- associations -->
+    <g stroke="#888" stroke-width="1.3">
+      <line x1="96" y1="150" x2="330" y2="105"/>
+      <line x1="96" y1="310" x2="330" y2="165"/>
+      <line x1="96" y1="310" x2="330" y2="225"/>
+      <line x1="96" y1="310" x2="330" y2="285"/>
+      <line x1="96" y1="310" x2="330" y2="345"/>
+      <line x1="804" y1="310" x2="570" y2="405"/>
+      <line x1="804" y1="310" x2="570" y2="465"/>
+      <line x1="804" y1="300" x2="570" y2="225"/>
+    </g>
+  </svg>
+  <div class="cap">Figure: Three actors — Guest (register/login only), User (all scanning), and Admin (user management).</div>
+</div>
+
+<!-- ============ 5. EVALUATION CHART ============ -->
+<div class="page" id="eval">
+  <h2>Evaluation Results — Scanner Accuracy</h2>
+  <svg width="860" height="430" viewBox="0 0 860 430">
+    <line x1="80" y1="40" x2="80" y2="320" stroke="#333" stroke-width="1.5"/>
+    <line x1="80" y1="320" x2="500" y2="320" stroke="#333" stroke-width="1.5"/>
+    <g font-size="11" fill="#55607a">
+      <line x1="80" y1="320" x2="500" y2="320" stroke="#ddd"/><text x="55" y="324">0%</text>
+      <line x1="80" y1="250" x2="500" y2="250" stroke="#eee"/><text x="48" y="254">25%</text>
+      <line x1="80" y1="180" x2="500" y2="180" stroke="#eee"/><text x="48" y="184">50%</text>
+      <line x1="80" y1="110" x2="500" y2="110" stroke="#eee"/><text x="48" y="114">75%</text>
+      <line x1="80" y1="40"  x2="500" y2="40"  stroke="#eee"/><text x="42" y="44">100%</text>
+    </g>
+    <g font-size="12" text-anchor="middle" font-weight="700" fill="#fff">
+      <rect x="110" y="80"  width="70" height="240" fill="#38a2ff"/><text x="145" y="98">85.7%</text>
+      <rect x="210" y="40"  width="70" height="280" fill="#2fa968"/><text x="245" y="58">100%</text>
+      <rect x="310" y="62"  width="70" height="258" fill="#8b5cf6"/><text x="345" y="80">92.3%</text>
+      <rect x="410" y="65"  width="70" height="255" fill="#e08a3c"/><text x="445" y="83">91.7%</text>
+    </g>
+    <g font-size="12.5" text-anchor="middle" fill="#1a2238">
+      <text x="145" y="340">Precision</text><text x="245" y="340">Recall</text>
+      <text x="345" y="340">F1-score</text><text x="445" y="340">Accuracy</text>
+    </g>
+    <text x="680" y="55" font-size="14" font-weight="700" text-anchor="middle" fill="#0b1e3a">Confusion Matrix</text>
+    <g font-size="12">
+      <rect x="600" y="80" width="80" height="40" fill="#eef7f0" stroke="#2fa968"/><text x="640" y="100" text-anchor="middle" font-weight="700">TP = 12</text><text x="640" y="114" text-anchor="middle" font-size="10" fill="#55607a">true vuln</text>
+      <rect x="680" y="80" width="80" height="40" fill="#fdecee" stroke="#e05566"/><text x="720" y="100" text-anchor="middle" font-weight="700">FN = 0</text><text x="720" y="114" text-anchor="middle" font-size="10" fill="#55607a">missed</text>
+      <rect x="600" y="120" width="80" height="40" fill="#fdecee" stroke="#e05566"/><text x="640" y="140" text-anchor="middle" font-weight="700">FP = 2</text><text x="640" y="154" text-anchor="middle" font-size="10" fill="#55607a">false alarm</text>
+      <rect x="680" y="120" width="80" height="40" fill="#eef7f0" stroke="#2fa968"/><text x="720" y="140" text-anchor="middle" font-weight="700">TN = 10</text><text x="720" y="154" text-anchor="middle" font-size="10" fill="#55607a">true safe</text>
+      <text x="640" y="182" text-anchor="middle" font-size="11" fill="#55607a">pred. vuln</text>
+      <text x="720" y="182" text-anchor="middle" font-size="11" fill="#55607a">pred. safe</text>
+      <text x="680" y="212" text-anchor="middle" font-size="12" fill="#1a2238">24 samples (12 vuln + 12 safe)</text>
+    </g>
+  </svg>
+  <div class="cap">Figure: Evaluation on a 24-sample labeled benchmark — perfect recall, high precision.</div>
+</div>
+</body></html>

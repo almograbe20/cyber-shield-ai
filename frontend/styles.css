@@ -206,7 +206,7 @@ button { cursor: pointer; font-family: inherit; transition: all .18s ease; }
   margin-bottom: 24px;
   font-size: 15px;
 }
-.ai-summary::before { content: "🤖 ملخص الذكاء الاصطناعي"; display:block; font-weight:700; margin-bottom:6px; color: var(--accent); font-size: 13px; }
+.ai-summary::before { content: "🤖 AI Summary"; display:block; font-weight:700; margin-bottom:6px; color: var(--accent); font-size: 13px; }
 
 .findings-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
 .findings-head h2 { font-size: 19px; }
